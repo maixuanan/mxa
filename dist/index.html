@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Danh bạ phòng máy FUS, GCAFE và KINGZONE.">
+<title>Danh bạ Game Net</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="bar"><div class="shell brand"><span aria-hidden="true" class="mark">GN</span><strong>Hỗ trợ Game Net</strong><a class="connect" href="/dao-tao">Đào tạo AI &amp; Giao việc</a></div></header>
+<main class="shell">
+  <div class="intro"><h1>Danh bạ phòng máy</h1><p>Tìm tên phòng và ID AnyDesk theo hệ thống.</p></div>
+  <nav aria-label="Hệ thống phòng máy">
+    <a href="#fus" data-group="FUS">FUS</a>
+    <a href="#gcafe" data-group="GCAFE">GCAFE</a>
+    <a href="#kingzone" data-group="KINGZONE">KINGZONE</a>
+  </nav>
+  <section aria-labelledby="group-title">
+    <div class="section-head"><h2 id="group-title">FUS</h2><button type="button" id="add-room" class="edit">Thêm phòng máy</button></div>
+    <button type="button" class="edit" id="open-import">Nhập mật khẩu hàng loạt</button>
+    <button type="button" class="edit" id="import-edits" hidden>Nhập thay đổi cũ từ trình duyệt này</button>
+    <p id="sync-message" role="status"></p>
+    <p class="meta" id="count" role="status"></p>
+    <label class="search">Tìm trong mục này<input id="room-search" type="search" placeholder="Tên phòng hoặc ID AnyDesk"></label>
+    <div class="directory">
+      <table aria-labelledby="group-title">
+        <thead><tr><th scope="col">Tên phòng máy</th><th scope="col">ID AnyDesk</th></tr></thead>
+        <tbody id="room-list"></tbody>
+      </table>
+      <p id="empty" class="empty" hidden></p>
+    </div>
+  </section>
+</main>
+<dialog id="room-editor" aria-labelledby="edit-title">
+  <form id="edit-form">
+    <h2 id="edit-title">Sửa thông tin phòng máy</h2>
+    <label>Tên phòng máy<input id="edit-name" required maxlength="200"></label>
+    <label>ID AnyDesk<input id="edit-id" inputmode="numeric" maxlength="24" placeholder="Để trống nếu chưa có ID"></label>
+    <div id="edit-password-panel" hidden>
+      <label>Mật khẩu server<input id="edit-password" type="password" autocomplete="new-password" maxlength="512" placeholder="Để trống để giữ mật khẩu cũ"></label>
+      <button id="toggle-password" type="button" class="edit">Hiện mật khẩu</button>
+    </div>
+    <p id="edit-error" role="alert"></p>
+    <div class="edit-actions"><button type="button" id="edit-cancel">Hủy</button><button type="submit">Lưu</button></div>
+  </form>
+</dialog>
+<dialog id="server-vault" aria-labelledby="vault-title">
+  <form id="vault-form" autocomplete="off">
+    <h2 id="vault-title">Nhập mật khẩu hàng loạt</h2>
+    <label>Dán hai cột từ bảng tính, mỗi dòng gồm ID AnyDesk và mật khẩu server. Bỏ hàng tiêu đề.
+      <input id="paste-rows" type="password" autocomplete="off" placeholder="Dán danh sách tại đây"></label>
+    <p>Mật khẩu mới sẽ thay mật khẩu cũ của các ID khớp trong cả ba nhóm.</p>
+    <p role="status" id="vault-status"></p>
+    <div class="edit-actions"><button type="button" id="vault-close">Đóng</button><button id="vault-submit" type="submit">Lưu</button></div>
+  </form>
+</dialog>
+</body>
+</html>

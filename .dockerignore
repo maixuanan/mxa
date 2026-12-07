@@ -1,0 +1,13 @@
+**
+!Dockerfile
+!serve-private.cjs
+!sheets.cjs
+!training.cjs
+!assistant/
+!assistant/training.py
+!assistant/online_learning.py
+!dist/
+!dist/*.html
+!dist/*.css
+!dist/app.js
+!dist/training.js

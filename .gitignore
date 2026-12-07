@@ -1,0 +1,10 @@
+/dist/rooms.local.js
+/Danh-ba-Game-Net-dien-thoai.html
+
+__pycache__/
+*.sqlite3*
+*.dpapi
+*.exe
+*.key
+.env*
+google-sheets-key.json
